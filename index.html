@@ -1,631 +1,412 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Công Cụ Tính Án Phí - Nghị Quyết 326/2016</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', 'Roboto', sans-serif;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Tính án phí sơ thẩm | BAOTG10</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%231960fc' rx='12'/%3E%3Ccircle cx='20' cy='18' r='10' fill='white'/%3E%3Ccircle cx='20' cy='18' r='5' fill='%231960fc'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}
+body{--bg:#fafbfd;--card:white;--soft:#f5f7fa;--ink:#101727;--sub:#5c687e;--blue:#125bec;--lite:#edf4ff;--ok:#087e59;--warn:#a65004;--line:#e0e6ef;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.012em}
+body.dark{color-scheme:dark;--bg:#0d121c;--card:#161e2b;--soft:#1f2939;--ink:#f4f8ff;--sub:#acb9cf;--blue:#83b5ff;--lite:#23375a;--ok:#5fe0b8;--warn:#ffc170;--line:#303d52}
+button,textarea,input,select{font:inherit;color:inherit;border:0;background:none;padding:0;min-width:0}button,select,summary,a{cursor:pointer}button,a,.inline{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;font-weight:600;font-size:.92rem;text-decoration:none;color:inherit;min-height:42px;border-radius:12px;transition:.17s}
+button:active{transform:scale(.98)}button:disabled{cursor:default;opacity:.48}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #6ca6ff;outline-offset:2px}
+svg{width:20px;height:20px;vertical-align:middle;flex:none}
+[hidden]{display:none!important}.wrap{width:min(1160px,91%);margin:auto}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.row,.left,footer,.actions,.head,.tabs{display:flex;align-items:center;gap:10px}.row,.head,footer{justify-content:space-between}
+header .row{height:76px}.brand{font-size:1.31rem;font-weight:800;letter-spacing:-1px;gap:12px}.logo{position:relative;transform:rotate(-24deg);width:37px;height:37px}.logo b{position:absolute;width:29px;height:29px;background:linear-gradient(145deg,#74dcff,#0045f5);border:1px solid #ffffffbd;border-radius:9px;left:9px;top:0}.logo b+b{left:4px;top:4px;opacity:.84}.logo b:last-child{left:0;top:8px}
+.actions{gap:16px;color:var(--sub)}.divider{height:23px;width:1px;background:var(--line)}.square{width:42px;flex:none}.square svg{width:22px;height:22px}
+.banner{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(113deg,#eef5ff 9%,#e3f0ff 49%,#c1dbff);margin:28px 0 24px;border-radius:24px;padding:42px 4%;color:#10192b;min-height:190px;display:flex;flex-direction:column;justify-content:center}
+.banner .map{position:absolute;width:48%;height:100%;top:0;right:0;z-index:-1}
+h1{font-size:clamp(2rem,3.6vw,3.12rem);line-height:1.18;letter-spacing:-.052em;font-weight:760}h1 span{color:#155fed}.banner p{font-size:1.04rem;color:#445878;margin-top:12px;max-width:56%}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+.panel{border:1px solid var(--line);border-radius:21px;background:var(--card);min-width:0;padding:22px 23px;display:flex;flex-direction:column;box-shadow:0 3px 9px #12326a04}
+.head{margin-bottom:18px;gap:8px}.head h2,.left h2{font-size:1.25rem;line-height:1.25;letter-spacing:-.6px}
+.badge{display:grid;place-items:center;width:38px;height:38px;background:var(--lite);border-radius:12px;color:var(--blue);flex:none}
+.result .badge{background:#11ba8317;color:var(--ok)}
+.link{color:var(--blue);padding:0 6px;font-size:.89rem}.link svg{width:17px}
+.outline,.primary,.light{padding:0 15px}.outline{border:1px solid var(--line);color:var(--ink);background:var(--card)}.light{background:var(--lite);color:var(--blue)}.primary{background:#165ef3;color:white;min-height:47px;padding:0 23px;box-shadow:0 4px 9px #135fe421}
+.editor,.output{height:302px;flex:0 0 auto;min-height:302px;display:flex;flex-direction:column;overflow:hidden;border-radius:15px;border:1px solid var(--line);position:relative}
+.editor{background:var(--soft)}.editor:focus-within{box-shadow:0 0 0 3px #2788ff24;border-color:#74a8ff}textarea{width:100%;font:inherit;resize:none;outline:none;padding:17px;line-height:1.7;flex:1;height:100%;min-height:0}
+textarea::placeholder{color:var(--sub);opacity:.82}
+.counter{margin:0 15px;font-size:.86rem;color:var(--sub);min-height:46px;border-top:1px solid var(--line)}
+.counter button{font-size:.86rem;color:var(--sub)}
+.output{background:var(--card);border:1px dashed #cbd6e6}
+.dark .output{border-color:var(--line)}
+.empty{text-align:center;margin:auto;padding:16px;color:var(--sub);font-size:.92rem}
+.empty strong{display:block;color:var(--ink);font-size:1.05rem;margin:12px 0 6px}
+.empty .sheet{width:92px;height:82px}
+.foot{margin-top:19px;min-height:47px;gap:9px}.foot .left{gap:8px}.settings{color:var(--muted);padding:0 6px}.settings svg{width:18px}
+#summary{font-size:.86rem;color:var(--sub);font-weight:550}.output.has{border-style:solid}.result .foot{justify-content:flex-end}.result .foot button{flex:1;min-height:47px}.export{position:relative}
+.info{color:var(--sub);font-size:.89rem;margin-top:20px;gap:8px;justify-content:center}.info svg{color:var(--ok);width:18px}
+footer{font-size:.86rem;color:var(--sub);padding:18px 0;border-top:1px solid var(--line);margin-top:30px;flex-wrap:wrap}footer button,footer a{font-size:.86rem}
+dialog{border:1px solid var(--line);padding:22px;border-radius:22px;background:var(--card);color:var(--ink);width:min(510px,94%);max-height:88dvh;box-shadow:0 18px 65px #071e4138}dialog::backdrop{background:#0c1d3d62;backdrop-filter:blur(5px)}dialog[open]{animation:appear .2s ease-out}body:has(dialog[open]){overflow:hidden}
+dialog .head{margin:0 0 10px}dialog h2{font-size:1.25rem}dialog p{font-size:.94rem;color:var(--sub);margin:10px 0;overflow-wrap:anywhere}dialog strong{display:block;margin-top:15px}dialog textarea{background:var(--soft);border-radius:12px;height:124px;margin:10px auto;padding:11px 14px;resize:vertical;border:1px solid var(--line)}dialog textarea:focus{border-color:var(--blue)}dialog section>button,.full{width:100%;margin-top:8px;white-space:normal}dialog section>button{justify-content:flex-start;text-align:left;padding:11px 14px}dialog .head button{margin-right:-10px}.pref{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}.pref input{accent-color:#155df1;width:20px;height:20px;flex:none}.pref small{display:block;color:var(--sub)}.opt{color:var(--blue);font-size:.88rem}
+#toast{position:fixed;bottom:35px;left:50%;transform:translate(-50%,12px);border-radius:13px;background:var(--ink);color:var(--bg);font-size:.93rem;padding:11px 19px;opacity:0;transition:.16s;pointer-events:none;z-index:8;min-width:max-content}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@keyframes appear{from{opacity:0;transform:translateY(14px)}}
+@media(hover:hover){.outline:hover,.square:hover,.settings:hover,.link:hover{background:var(--soft);color:var(--blue)}.primary:hover{background:#074edb}.light:hover,.edit:hover{box-shadow:inset 0 0 0 1px var(--blue)}}
+@media(max-width:1080px){.wrap{width:94%}.panels{gap:15px}.panel{padding:18px}.head .left{gap:7px}.outline,.light{padding:0 11px}.head h2{font-size:1.13rem}.result .foot button{font-size:.88rem}.banner p{font-size:1rem}.foot .primary{padding:0 17px}}
+@media(max-width:920px){.panels{grid-template-columns:1fr}.wrap{width:min(92%,740px)}.banner{min-height:165px;padding:30px 4%;margin:19px 0}.banner .map{width:46%;right:-3%}.banner p{font-size:.93rem}.editor{min-height:225px;height:225px}.output{min-height:230px}.output.has{height:365px;min-height:365px}header .row{height:66px}.info{align-items:flex-start}.panel{scroll-margin-top:12px}}
+@media(max-width:580px){.wrap{width:calc(100% - 28px)}.brand{font-size:1.13rem;gap:7px}.actions{gap:8px}.actions button{font-size:.84rem;gap:6px}.actions button:first-child svg,.divider{display:none}.banner{border-radius:18px;min-height:155px;padding:20px 17px;margin:12px 0 15px}.banner h1{font-size:1.69rem;letter-spacing:-1.2px}.banner h1 span{display:block}.banner p{font-size:.84rem;margin-top:8px;max-width:56%}.banner .map{width:53%;right:-6%;height:94%;top:0}.panel{border-radius:18px;padding:14px}.head{margin-bottom:12px}.badge{width:31px;height:31px;border-radius:10px}.badge svg{width:18px}.head h2{font-size:1.07rem}.head .row{gap:5px}.head .outline,.link{font-size:.815rem;padding:0 8px;min-height:38px}.head .outline svg{width:16px}.link svg{display:none}.editor{min-height:231px}.foot{margin-top:13px}.foot button{font-size:.875rem}.foot .primary{padding:0 16px}.result .foot button{padding:0 10px;font-size:.86rem}.result .foot svg{width:17px}.result .foot{gap:7px}.info{font-size:.82rem;justify-content:flex-start}.info svg{margin-top:2px}footer{margin-top:18px;padding:12px 0;gap:3px}footer,footer button,footer a{font-size:.8rem}textarea{padding:12px 13px}.tabs button{font-size:.78rem;padding:0 7px}.tabs{gap:2px;padding:6px}.item{gap:7px;padding:12px 9px}.item .num{min-width:21px}.item .edit{font-size:.8rem}.counter{margin:0 12px}.output.has{min-height:395px}dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:22px 22px 0 0;padding:18px 18px calc(25px + env(safe-area-inset-bottom))}}
+@media(max-width:380px){.wrap{width:calc(100% - 20px)}.panel{padding:12px}.head .badge,.result .foot svg{display:none}.foot button{font-size:.82rem}.head h2{font-size:1rem}.head .outline{padding:0 6px}.banner p{font-size:.8rem}.result .foot button{padding:0 7px}.tabs button{font-size:.76rem;padding:0 5px}.primary svg{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.panels{grid-template-columns: minmax(0, .83fr) minmax(0,1.17fr)}.banner{min-height:183px;padding-block:34px}.banner p{max-width:60%}.banner .map{width:44%}.dark .banner{background:linear-gradient(114deg,#182943,#214881);color:var(--ink)}.dark .banner p{color:#d2e3ff}.dark .banner h1 span{color:#86bfff}
+label,.heading{font-size:.938rem;font-weight:600}.select{display:flex;align-items:center;margin:8px 0 18px;position:relative}.select svg{position:absolute;right:14px;pointer-events:none;color:var(--sub);width:17px}
+select{height:48px;appearance:none;border:1px solid var(--line);border-radius:12px;width:100%;padding:0 36px 0 14px;background:var(--card);font-weight:500}
+.heading{margin-bottom:8px}.heading span,.hint{font-weight:400;font-size:.86rem;color:var(--sub)}
+.editor{height:208px;min-height:0;flex:1 0 208px}.editor textarea{font-variant-numeric:tabular-nums;padding:13px 15px;line-height:1.55}.counter{min-height:41px}.counter svg{width:16px}.hint{margin:9px 0 16px}.warn{color:var(--warn)!important}
+.totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:17px}
+.totals div{border-radius:15px;padding:15px 19px;background:var(--lite);color:var(--blue);min-width:0;font-variant-numeric:tabular-nums}
+.totals div+div{background:#0bb78513;color:var(--ok)}.totals span{font-size:.9rem;font-weight:550}.totals strong{display:block;font-size:clamp(1.17rem,1.85vw,1.58rem);letter-spacing:-.035em;overflow-wrap:anywhere;margin-top:3px}
+#out{flex:1;display:flex;min-height:218px;border:1px dashed var(--line);border-radius:15px;overflow:hidden}
+#out.filled{border-style:solid}#data{width:100%;display:flex;flex-direction:column}
+.tableBox{height:227px;flex:1 0 227px;overflow:auto;scrollbar-width:thin}
+table{border-collapse:separate;border-spacing:0;width:100%;text-align:right;font-variant-numeric:tabular-nums;font-size:.915rem}
+th{position:sticky;top:0;background:var(--soft);font-size:.84rem;z-index:1;color:var(--sub);font-weight:600}
+th,td{padding:10px 9px;white-space:nowrap;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{color:var(--sub);text-align:center;width:38px}
+td:nth-child(3){color:var(--blue);font-weight:600}td:nth-child(4){color:var(--ok);font-weight:600}
+td:last-child{padding:0 4px;width:39px}tbody tr{cursor:pointer}tbody tr:hover{background:var(--soft)}td button{width:36px;min-height:42px;color:var(--sub)}td svg{width:17px}.issue{text-align:left;color:var(--warn);white-space:normal;overflow-wrap:anywhere}
+.pager{font-size:.81rem;border-top:1px solid var(--line);padding:0 13px;background:var(--soft)}.pager button{font-size:.82rem;color:var(--blue);min-height:35px}
+.info{align-items:flex-start;text-align:left;line-height:1.55}.info svg{margin-top:2px;color:var(--sub)}.actions button{font-weight:550}
+#summary{white-space:normal;text-align:right;font-size:.84rem}.box{padding:14px;background:var(--soft);border-radius:13px;font-size:.94rem;margin:12px 0;overflow-wrap:anywhere}.box b{color:var(--blue)}.box p{margin:7px 0}.rules{display:grid;grid-template-columns:1fr 1.35fr;align-items:center;margin:13px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden}.rules>span{padding:11px 9px;height:100%;border-bottom:1px solid var(--line);font-size:.89rem;overflow-wrap:anywhere}.rules span:nth-child(-n+2){background:var(--soft);font-weight:600}
+#detail a{color:var(--blue);white-space:normal;font-weight:600}#detail small{display:block;color:var(--sub);margin:12px 0}
+@media(max-width:1060px){.panels{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)}.totals div{padding:13px}.actions{gap:12px}}
+@media(max-width:920px){.panels{grid-template-columns:1fr}.editor{flex:0 0 189px}.banner{min-height:157px;padding-block:26px}.banner p{max-width:57%}.banner .map{width:45%}.tableBox{flex-basis:290px}.result{scroll-margin-top:12px}.totals strong{font-size:1.32rem}}
+@media(max-width:580px){
+.actions button svg{display:none}.actions .square svg{display:block}.actions{gap:12px}.actions .square{width:32px}.brand{gap:7px}.banner{min-height:147px;padding:21px 17px}.banner h1{max-width:58%;font-size:1.73rem;line-height:1.15}.banner h1 span{display:inline}.banner p{max-width:60%;margin-top:8px}.banner .map{width:68%;right:-13%;top:0;height:100%}.head h2{font-size:1.05rem}.totals{gap:8px;margin-bottom:12px}.totals div{padding:11px}.totals span{font-size:.81rem}.totals strong{font-size:1.05rem}.totals strong.long{font-size:.9rem}.editor{flex-basis:172px}.heading,label{font-size:.9rem}.select{margin:6px 0 13px}.hint{margin:8px 0 12px}.entry .head{margin-bottom:10px}select{height:44px}.info{font-size:.84rem}
+.tableBox{flex-basis:312px}#data table,#data tbody{display:block}#data thead{display:none}#data tbody tr{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:11px 35px 12px 13px;gap:6px;border-bottom:1px solid var(--line);text-align:left}#data td{padding:0;border:0;white-space:normal;width:auto;overflow-wrap:anywhere;font-size:.88rem}
+#data td:first-child{display:none}#data td:nth-child(2){grid-column:1/-1;font-weight:600}#data td:nth-child(2):before{content:attr(data-line);color:var(--sub);font-weight:450;font-size:.84rem}
+#data td:nth-child(3):before,#data td:nth-child(4):before{display:block;color:var(--sub);font-size:.8rem;font-weight:450}#data td:nth-child(3):before{content:'Án phí'}#data td:nth-child(4):before{content:'Tạm ứng'}#data td:last-child{position:absolute;right:0;top:calc(50% - 21px)}#summary{font-size:.78rem;max-width:43%}footer .left{flex-wrap:wrap;gap:6px;width:100%;justify-content:space-between}#toast{min-width:0;width:max-content;max-width:92%}}
+@media(max-width:380px){.brand{font-size:1rem}.logo{width:31px;transform:scale(.83) rotate(-24deg)}.actions{gap:8px}.actions button{font-size:.79rem}.banner h1{font-size:1.47rem}.banner p{max-width:57%}.totals div{padding:10px 8px}.totals strong{font-size:1rem}}
 
-        :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --secondary: #475569;
-            --accent: #0f766e;
-            --light: #f8fafc;
-            --dark: #1e293b;
-            --border: #e2e8f0;
-            --success: #059669;
-        }
-
-        body {
-            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
-            color: var(--dark);
-            min-height: 100vh;
-            padding: 20px;
-            line-height: 1.5;
-        }
-
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .header {
-            text-align: center;
-            margin-bottom: 30px;
-            padding: 25px;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-            border: 1px solid var(--border);
-        }
-
-        .header h1 {
-            font-size: 2rem;
-            font-weight: 600;
-            color: var(--dark);
-            margin-bottom: 8px;
-        }
-
-        .header p {
-            font-size: 1rem;
-            color: var(--secondary);
-            font-weight: 400;
-        }
-
-        .main-content {
-            display: grid;
-            grid-template-columns: 400px 1fr;
-            gap: 24px;
-            margin-bottom: 30px;
-        }
-
-        @media (max-width: 1024px) {
-            .main-content {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .card {
-            background: white;
-            border-radius: 12px;
-            padding: 24px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-            border: 1px solid var(--border);
-        }
-
-        .card-title {
-            font-size: 1.25rem;
-            font-weight: 600;
-            margin-bottom: 20px;
-            color: var(--dark);
-            padding-bottom: 12px;
-            border-bottom: 2px solid var(--border);
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 500;
-            color: var(--dark);
-            font-size: 0.95rem;
-        }
-
-        .form-select {
-            width: 100%;
-            padding: 12px 16px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font-size: 0.95rem;
-            background: white;
-            transition: all 0.2s ease;
-        }
-
-        .form-select:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-        }
-
-        .form-textarea {
-            width: 100%;
-            height: 180px;
-            padding: 16px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font-size: 0.95rem;
-            resize: vertical;
-            font-family: 'Consolas', monospace;
-            transition: all 0.2s ease;
-            background: white;
-        }
-
-        .form-textarea:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-        }
-
-        .input-hint {
-            font-size: 0.85rem;
-            color: var(--secondary);
-            margin-top: 8px;
-            line-height: 1.4;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 14px 24px;
-            border: none;
-            border-radius: 8px;
-            font-size: 0.95rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            width: 100%;
-        }
-
-        .btn-primary {
-            background: var(--primary);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: var(--primary-dark);
-            transform: translateY(-1px);
-        }
-
-        .btn-outline {
-            background: transparent;
-            color: var(--secondary);
-            border: 1px solid var(--border);
-        }
-
-        .btn-outline:hover {
-            background: var(--light);
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-
-        .results-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
-
-        .results-title {
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: var(--dark);
-        }
-
-        .action-buttons {
-            display: flex;
-            gap: 12px;
-            align-items: center;
-        }
-
-        .copy-btn {
-            padding: 10px 16px;
-            background: var(--light);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            font-weight: 500;
-            color: var(--secondary);
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 0.9rem;
-        }
-
-        .copy-btn:hover {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-        }
-
-        .copy-success {
-            color: var(--success);
-            font-weight: 500;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            font-size: 0.9rem;
-        }
-
-        .copy-success.show {
-            opacity: 1;
-        }
-
-        .results-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 16px;
-            border: 1px solid var(--border);
-            font-size: 0.9rem;
-        }
-
-        .results-table th {
-            background: var(--light);
-            color: var(--dark);
-            padding: 12px 16px;
-            text-align: left;
-            font-weight: 600;
-            border-bottom: 1px solid var(--border);
-            border-right: 1px solid var(--border);
-        }
-
-        .results-table th:last-child {
-            border-right: none;
-        }
-
-        .results-table td {
-            padding: 12px 16px;
-            border-bottom: 1px solid var(--border);
-            border-right: 1px solid var(--border);
-        }
-
-        .results-table td:last-child {
-            border-right: none;
-        }
-
-        .results-table tr:last-child td {
-            border-bottom: none;
-        }
-
-        .results-table tr:hover {
-            background: #f8fafc;
-        }
-
-        .fee-amount {
-            font-weight: 600;
-            color: var(--primary);
-        }
-
-        .advance-amount {
-            font-weight: 500;
-            color: var(--accent);
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 60px 20px;
-            color: var(--secondary);
-        }
-
-        .empty-state i {
-            font-size: 3rem;
-            margin-bottom: 16px;
-            color: #cbd5e1;
-        }
-
-        .empty-state p {
-            font-size: 1rem;
-        }
-
-        .note {
-            margin-top: 24px;
-            padding: 16px;
-            background: #f0fdfa;
-            border-radius: 8px;
-            border-left: 4px solid var(--accent);
-        }
-
-        .note p {
-            font-size: 0.85rem;
-            color: var(--secondary);
-            line-height: 1.5;
-        }
-
-        .copyright {
-            text-align: center;
-            padding: 20px;
-            color: var(--secondary);
-            font-size: 0.9rem;
-            margin-top: 30px;
-            border-top: 1px solid var(--border);
-        }
-
-        .stats {
-            display: flex;
-            gap: 16px;
-            margin-top: 16px;
-            font-size: 0.85rem;
-            color: var(--secondary);
-        }
-
-        .stat-item {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .fade-in {
-            animation: fadeIn 0.3s ease forwards;
-        }
-    </style>
+</style>
 </head>
 <body>
-    <div class="container">
-        <div class="header fade-in">
-            <h1><i class="fas fa-balance-scale"></i> Công Cụ Tính Án Phí</h1>
-            <p>Theo Nghị Quyết 326/2016/NQ-UBTVQH14 - Ngày 30/12/2016</p>
-        </div>
+<header><div class="wrap row"><div class="brand left"><span class="logo"><b></b><b></b><b></b></span>BAOTG10</div><div class="actions"><button id="fees"><i data-i="book"></i>Biểu phí</button><button id="help"><i data-i="help"></i>Hướng dẫn</button><span class="divider"></span><button class="square" id="theme" aria-label="Đổi chế độ sáng tối"><i data-i="moon"></i></button></div></div></header>
+<main class="wrap">
+<section class="banner">
+<svg class="map" viewBox="0 0 520 210" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+<defs>
+<linearGradient id="ocean" x2=".6" y2="1"><stop stop-color="#75d6ff"/><stop offset=".55" stop-color="#1975ff"/><stop offset="1" stop-color="#1043e1"/></linearGradient>
+<linearGradient id="base" x2="1" y2="1"><stop stop-color="#a8d0ff"/><stop offset="1" stop-color="#3984f4"/></linearGradient>
+<linearGradient id="paper" x2=".3" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#f0f7ff"/></linearGradient>
+<filter id="shadow" x="-60%" y="-60%" width="230%" height="260%"><feDropShadow dx="2" dy="9" stdDeviation="9" flood-color="#1756ce" flood-opacity=".27"/></filter>
+</defs>
+<g fill="none" stroke="white" opacity=".5"><path d="M-10 180Q120 230 280 118T600 -40M-10 191Q120 241 280 129T600 -29M70 232Q300 204 533 23"/></g>
+<defs>
+<linearGradient id="metal"><stop stop-color="#1342c2"/><stop offset=".28" stop-color="#87d2ff"/><stop offset=".59" stop-color="#3388ff"/><stop offset="1" stop-color="#1131b7"/></linearGradient>
+<linearGradient id="gold" x2=".12" y2="1"><stop stop-color="#ffec9a"/><stop offset=".32" stop-color="#ffbd45"/><stop offset=".7" stop-color="#eb8b15"/><stop offset="1" stop-color="#ffc552"/></linearGradient>
+<linearGradient id="shine" x2=".22" y2="1"><stop stop-color="#99deff"/><stop offset=".55" stop-color="#247cff"/><stop offset="1" stop-color="#1441d7"/></linearGradient>
+<g id="pan">
+<path d="M0 0 -42 66M0 0 42 66M0 0v66" stroke="#487ad0" fill="none" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cy="0" r="5.5" fill="url(#gold)" stroke="#fff6c0"/>
+<path d="M-46 66C-36 100 36 100 46 66" fill="url(#shine)" stroke="#1457ca" stroke-width=".6"/>
+<ellipse cy="66" rx="46" ry="6.7" fill="#215bc0" stroke="#8de0ff" stroke-width="2"/>
+<ellipse cy="66" rx="40" ry="3.7" fill="url(#base)"/>
+<path d="M-34 75q10 10 26 11" fill="none" stroke="#c3edff" stroke-width="2.5" stroke-linecap="round"/>
+</g></defs>
+<g fill="none" stroke="white" opacity=".54"><path d="M-20 170Q220 259 545 -12M-20 181Q220 270 545 -1M50 220Q380 216 581 28"/></g>
+<g filter="url(#shadow)">
+<g transform="rotate(-12 265 114)">
+<rect x="160" y="22" width="203" height="184" rx="38" fill="#94c5ff" fill-opacity=".43" stroke="#f6fcff" stroke-width="2"/>
+<rect x="147" y="41" width="201" height="173" rx="36" fill="url(#paper)" fill-opacity=".6" stroke="#f6fcff" stroke-width="2"/>
+</g>
+<g transform="translate(265 0)">
+<path d="M-74 171q0-13 74-13t74 13v10q0 13-74 13t-74-13Z" fill="url(#metal)"/>
+<ellipse cy="170" rx="74" ry="13" fill="url(#shine)" stroke="white" stroke-width="1"/>
+<rect x="-8" y="36" width="16" height="127" rx="6" fill="url(#metal)"/>
+<path d="M-10 137C-10 159-37 151-37 165Q-37 174 0 174T37 165C37 151 10 159 10 137Z" fill="url(#metal)"/>
+<rect x="-12" y="134" width="24" height="7" rx="3.5" fill="url(#gold)"/>
+<rect x="-12" y="66" width="24" height="6" rx="3" fill="url(#gold)"/>
+<path d="M-95 54C-65 65-39 41 0 45S66 65 95 54" stroke-linecap="round" stroke="#1645be" stroke-width="11" fill="none"/>
+<path d="M-95 51C-65 62-39 38 0 42S66 62 95 51" stroke-linecap="round" stroke="url(#shine)" stroke-width="9" fill="none"/>
+<circle cy="26" r="11" fill="url(#ocean)"/><circle cy="46" r="14" fill="url(#shine)" stroke="#c1e9ff" stroke-width="1.5"/><circle cy="46" r="8" fill="url(#gold)"/>
+<use href="#pan" x="-95" y="55"/><use href="#pan" x="95" y="55"/>
+</g></g>
+<g fill="white"><path d="M93 55q2 16 16 18-14 1-16 18-1-17-16-18 15-2 16-18M433 117q1 11 12 12-11 2-12 13-2-11-12-13 10-1 12-12"/><circle cx="132" cy="156" r="3"/><circle cx="400" cy="30" r="3"/></g>
+</svg>
+<h1>Tính <span>án phí</span> sơ thẩm</h1>
+<p>Ước tính án phí và tiền tạm ứng cho từng vụ án có giá ngạch.</p>
+</section>
+<div class="panels">
+<section class="panel entry">
+<div class="head"><div class="left"><span class="badge"><i data-i="edit"></i></span><h2>Thông tin tính phí</h2></div><button class="link" id="sample">Dùng mẫu</button></div>
+<label for="type">Loại tranh chấp</label>
+<div class="select"><select id="type"><option value="civil">Dân sự</option><option value="business">Kinh doanh, thương mại</option><option value="labor">Lao động</option></select><i data-i="down"></i></div>
+<div class="row heading"><label for="input">Giá trị tranh chấp</label><span>VNĐ</span></div>
+<div class="editor">
+<textarea aria-label="Giá trị tranh chấp, mỗi vụ một dòng" id="input" spellcheck="false" autocomplete="off" placeholder="Nhập hoặc dán một cột từ Excel…&#10;&#10;Ví dụ&#10;10.000.000&#10;250.000.000"></textarea>
+<div class="row counter"><span id="count">0 dòng</span><button id="clear" disabled><i data-i="trash"></i>Xóa hết</button></div></div>
+<p class="hint" id="hint">Mỗi dòng là một vụ án riêng.</p>
+<button class="primary" id="run"><i data-i="calc"></i>Tính án phí</button>
+</section>
+<section class="panel result" id="result">
+<div class="head"><div class="left"><span class="badge"><i data-i="sheet"></i></span><h2>Kết quả dự tính</h2></div><span role="status" id="summary"></span></div>
+<div class="totals">
+<div><span>Tổng án phí</span><strong id="total">0 ₫</strong></div>
+<div><span>Tổng tạm ứng</span><strong id="advance">0 ₫</strong></div>
+</div>
+<div id="out"><div class="empty" id="empty">
+<svg class="sheet" viewBox="0 0 100 90" aria-hidden="true">
+<circle cx="48" cy="46" r="41" fill="#82afff" opacity=".13"/><rect x="24" y="14" width="47" height="62" rx="8" fill="#bbd8ff" transform="rotate(-14 48 45)"/><rect x="32" y="10" width="47" height="62" rx="8" fill="url(#paper)" stroke="#97bffa" stroke-width="1.6"/><path d="M42 23h20M42 32h26M42 42h15M42 52h9" stroke="#8cb7f7" stroke-width="4" stroke-linecap="round"/><rect x="55" y="39" width="30" height="38" rx="6" fill="url(#ocean)" stroke="white" stroke-width="2"/><rect x="61" y="46" width="18" height="7" rx="2" fill="white"/><path d="M63 59h.1m6.9 0h.1m6.9 0h.1M63 66h.1m6.9 0h.1m6.9 0h.1" stroke="white" stroke-width="3.4" stroke-linecap="round"/>
+</svg>
+<strong>Chưa có kết quả</strong>Nhập số tiền hoặc chọn “Dùng mẫu” để thử.</div>
+<div id="data" hidden>
+<div class="tableBox"><table aria-label="Kết quả theo dòng, đơn vị đồng"><thead><tr><th>STT</th><th>Giá trị</th><th>Án phí</th><th>Tạm ứng</th><th></th></tr></thead><tbody id="body"></tbody></table></div>
+<div class="row pager" id="pager" hidden><button id="prev">Trang trước</button><span id="pos"></span><button id="next">Trang sau</button></div>
+</div></div>
+<div class="row foot"><button class="outline" id="copy" disabled><i data-i="copy"></i>Sao chép</button><button class="light" id="excel" disabled><i data-i="download"></i>Xuất Excel</button></div>
+</section>
+</div>
+<div class="left info"><i data-i="help"></i><span>Áp dụng thủ tục thông thường, chưa xét miễn, giảm. Số tiền thực nộp theo thông báo của Tòa án.</span></div>
+<footer><span>© 2026 BAOTG10</span><div class="left"><button id="about">Nghị quyết 326/2016/UBTVQH14</button><span class="divider"></span><a id="save" href="./index.html" download="BAOTG10-An-Phi.html"><i data-i="download"></i>Tải HTML</a></div></footer>
 
-        <div class="main-content">
-            <div class="card fade-in" style="animation-delay: 0.1s">
-                <h2 class="card-title">Thông Tin Tính Toán</h2>
-                
-                <div class="form-group">
-                    <label class="form-label">Loại Án Phí</label>
-                    <select class="form-select" id="fee-type">
-                        <option value="civil">Án Phí Dân Sự</option>
-                        <option value="business">Án Phí Kinh Doanh Thương Mại</option>
-                        <option value="labor">Án Phí Lao Động</option>
-                    </select>
-                </div>
-                
-                <div class="form-group">
-                    <label class="form-label">Nhập Số Tiền Cần Tính</label>
-                    <textarea class="form-textarea" id="amount-textarea" placeholder="Nhập các số tiền, mỗi số một dòng...
-Ví dụ:
-10000000
-15.000.000
-20,000,000
-5000000"></textarea>
-                    <div class="input-hint">
-                        • Mỗi số tiền một dòng<br>
-                        • Hỗ trợ các định dạng: 10000000, 10.000.000, 10,000,000
-                    </div>
-                </div>
-                
-                <button class="btn btn-primary" onclick="calculateFees()">
-                    <i class="fas fa-calculator"></i> Tính Án Phí
-                </button>
-            </div>
-            
-            <div class="card fade-in" style="animation-delay: 0.2s">
-                <div class="results-header">
-                    <h2 class="results-title">Kết Quả Tính Toán</h2>
-                    <div class="action-buttons">
-                        <button class="copy-btn" onclick="copyResults()" id="copy-btn">
-                            <i class="far fa-copy"></i> Copy Excel
-                        </button>
-                        <span class="copy-success" id="copy-success">
-                            <i class="fas fa-check"></i> Đã copy
-                        </span>
-                    </div>
-                </div>
-                
-                <div id="results-container">
-                    <div class="empty-state">
-                        <i class="far fa-file-alt"></i>
-                        <p>Chọn loại án phí và nhập số tiền để xem kết quả tính toán</p>
-                    </div>
-                </div>
-                
-                <div class="stats" id="stats" style="display: none;">
-                    <div class="stat-item">
-                        <i class="fas fa-calculator"></i>
-                        <span id="total-count">0 kết quả</span>
-                    </div>
-                    <div class="stat-item">
-                        <i class="fas fa-clock"></i>
-                        <span id="calculation-time">0ms</span>
-                    </div>
-                </div>
-                
-                <div class="note">
-                    <p><strong>Ghi chú:</strong> Kết quả copy ở dạng Excel (tab-separated) để dán trực tiếp vào bảng tính. Công thức tính toán dựa trên Nghị quyết 326/2016 của Ủy ban Thường vụ Quốc hội.</p>
-                </div>
-            </div>
-        </div>
-        
-        <div class="copyright">
-            © 2024 Bản quyền thuộc về baotg10
-        </div>
-    </div>
+</main>
+<div id="toast" role="status"></div>
+<dialog id="dialog" aria-labelledby="title"><div class="head"><h2 id="title"></h2><button id="close" aria-label="Đóng" class="square"><i data-i="close"></i></button></div><section id="detail"></section></dialog>
+<script>
+'use strict'
+const types={civil:'Dân sự',business:'Kinh doanh, thương mại',labor:'Lao động'}
+const number=new Intl.NumberFormat('vi-VN')
+const vn=n=>number.format(n)
+const money=n=>vn(n)+' ₫'
+const million=1000000n
+// [Upper threshold in millions, base in VND, rate in thousandths, lower threshold in millions]
+const bands=[[400,0,50,0],[800,20000000,40,400],[2000,36000000,30,800],[4000,72000000,20,2000],[null,112000000,1,4000]]
+const rates={
+ civil:[[6,300000,0,0],...bands],
+ business:[[60,3000000,0,0],...bands],
+ labor:[[6,300000,0,0],[400,0,30,0],[2000,12000000,20,400],[null,44000000,1,2000]]
+}
+function parseVND(raw){
+ let val=raw.trim()
+ if(!val)return {blank:true,error:'Dòng trống'}
+ if(val.includes('\t'))return {error:'Chỉ dán một cột số tiền'}
+ if(val.length>90)return {error:'Dòng quá dài'}
+ val=val.replace(/(?:vnđ|vnd|đồng|đ|₫)$/iu,'').trim().replace(/[ \u00a0\u202f]+/g,' ')
+ if(/^[-−]/.test(val))return {error:'Số tiền phải lớn hơn 0'}
+ if(/^\d{1,3}(?:\.\d{3})+,00?$/.test(val)||/^\d{1,3}(?:,\d{3})+\.00?$/.test(val)||/^\d+([.,]00?)$/.test(val))val=val.replace(/[.,]00?$/,'')
+ if(!/^(?:\d+|\d{1,3}([., ])\d{3}(?:\1\d{3})*)$/.test(val))return {error:'Sai định dạng số tiền'}
+ const amount=BigInt(val.replace(/[., ]/g,''))
+ if(!amount)return {error:'Số tiền phải lớn hơn 0'}
+ return {amount}
+}
+function calc(type,amount){
+ let [cap,base,rate,from]=rates[type].find(([cap])=>cap===null||amount<=BigInt(cap)*million)
+ const floor=BigInt(rates[type][0][1]),above=amount-BigInt(from)*million
+ const scaled=BigInt(base)*1000n+above*BigInt(rate)
+ const exact=scaled<floor*1000n?floor*1000n:scaled
+ // Use the unrounded fee for the advance. Round the two displayed amounts independently.
+ const fee=(exact+500n)/1000n
+ const advance=exact<=floor*2000n?floor:(exact+1000n)/2000n
+ return {fee,advance,cap,base,rate,from,minimum:scaled<floor*1000n,advanceMin:exact<=floor*2000n,floor}
+}
+function processLines(src,type){
+ const summary={count:0,empty:0,errors:0,fee:0n,advance:0n,amount:0n}
+ const rows=src.map((raw,i)=>{
+  const v=parseVND(raw)
+  if(v.error){summary[v.blank?'empty':'errors']++;return {id:i+1,raw,...v}}
+  const res=calc(type,v.amount)
+  summary.count++;summary.amount+=v.amount;summary.fee+=res.fee;summary.advance+=res.advance
+  return {id:i+1,raw,...v,...res}
+ })
+ return {type,rows,...summary}
+}
 
-    <script>
-        // Hàm chuẩn hóa số tiền từ nhiều định dạng
-        function normalizeAmount(amountStr) {
-            let cleanStr = amountStr.trim().replace(/\s/g, '');
-            
-            if (/^\d+$/.test(cleanStr)) {
-                return parseInt(cleanStr);
-            }
-            
-            let normalized = cleanStr.replace(/\./g, '').replace(/,/g, '');
-            const numberValue = parseInt(normalized);
-            return isNaN(numberValue) ? null : numberValue;
-        }
+function zipFiles(files){
+ const enc=new TextEncoder(), u16=n=>[n&255,n>>>8&255],u32=n=>[...u16(n),...u16(n>>>16)]
+ const table=Array.from({length:256},(_,n)=>{for(let j=0;j<8;j++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n})
+ const body=[],directory=[];let offset=0,dl=0,total=0
+ for(const [path,content] of Object.entries(files)){
+  const name=enc.encode(path), bytes=enc.encode(content),len=bytes.length
+  let crc=-1;for(const b of bytes)crc=table[(crc^b)&255]^(crc>>>8)
+  const mid=[...u16(20),...u16(0),...u16(0),...u16(0),...u16(33),...u32(~crc),...u32(len),...u32(len),...u16(name.length),0,0]
+  const head=Uint8Array.from([...u32(0x04034b50),...mid,...name])
+  const central=Uint8Array.from([...u32(0x02014b50),...u16(20),...mid,...Array(10).fill(0),...u32(offset),...name])
+  body.push(head,bytes);directory.push(central);offset+=head.length+len;dl+=central.length;total++
+ }
+ const tail=Uint8Array.from([...u32(0x06054b50),0,0,0,0,...u16(total),...u16(total),...u32(dl),...u32(offset),0,0])
+ return new Blob([...body,...directory,tail],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})
+}
+function workbook(lines){
+ const schema='http://schemas.openxmlformats.org/',rels=schema+'officeDocument/2006/relationships',main=schema+'spreadsheetml/2006/main'
+ const relationship=(type,path)=>'<Relationships xmlns="'+schema+'package/2006/relationships"><Relationship Id="rId1" Type="'+rels+'/'+type+'" Target="'+path+'"/></Relationships>'
+ const xml=s=>String(s).replace(/[\x00-\x08\x0b-\x0c\x0e-\x1f\ufffe\uffff]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+ const styles='<styleSheet xmlns="'+main+'"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF195FF4"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="3" applyNumberFormat="1" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'
+ const data=lines.map((row,i)=>'<row r="'+(i+1)+'" ht="'+(i?19:24)+'" customHeight="1">'+row.map((x,j)=>{
+  const pos=String.fromCharCode(65+j)+(i+1)
+  if((typeof x==='bigint'||typeof x==='number')&&String(x).length<=15)return '<c r="'+pos+'" s="'+(j?1:0)+'"><v>'+x+'</v></c>'
+  return '<c r="'+pos+'" t="inlineStr" s="'+(i?0:2)+'"><is><t xml:space="preserve">'+xml(x)+'</t></is></c>'
+ }).join('')+'</row>').join('')
 
-        // Tính toán án phí
-        function calculateFees() {
-            const startTime = performance.now();
-            const feeType = document.getElementById('fee-type').value;
-            const textarea = document.getElementById('amount-textarea');
-            const amountsText = textarea.value.split('\n');
-            const amounts = [];
-            
-            amountsText.forEach(line => {
-                const amount = normalizeAmount(line);
-                if (amount !== null && amount >= 0) {
-                    amounts.push(amount);
-                }
-            });
-            
-            if (amounts.length === 0) {
-                alert('Vui lòng nhập ít nhất một số tiền hợp lệ!');
-                return;
-            }
-            
-            displayResults(feeType, amounts);
-            
-            // Hiển thị thống kê
-            const endTime = performance.now();
-            document.getElementById('stats').style.display = 'flex';
-            document.getElementById('total-count').textContent = `${amounts.length} kết quả`;
-            document.getElementById('calculation-time').textContent = `${Math.round(endTime - startTime)}ms`;
-        }
-        
-        // Hiển thị kết quả
-        function displayResults(feeType, amounts) {
-            const resultsContainer = document.getElementById('results-container');
-            
-            if (amounts.length === 0) {
-                resultsContainer.innerHTML = '<div class="empty-state"><i class="far fa-times-circle"></i><p>Không có số tiền hợp lệ để tính toán</p></div>';
-                return;
-            }
+ return zipFiles({
+ 'xl/styles.xml':styles,
+ '[Content_Types].xml':'<Types xmlns="'+schema+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>',
+ '_rels/.rels':relationship('officeDocument','xl/workbook.xml'),
+ 'xl/workbook.xml':'<workbook xmlns="'+main+'" xmlns:r="'+rels+'"><sheets><sheet name="Án phí" sheetId="1" r:id="rId1"/></sheets></workbook>',
+ 'xl/_rels/workbook.xml.rels':relationship('worksheet','worksheets/sheet1.xml').replace('</Relationships>','<Relationship Id="rId2" Type="'+rels+'/styles" Target="styles.xml"/></Relationships>'),
+ 'xl/worksheets/sheet1.xml':'<worksheet xmlns="'+main+'"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+[9,30,24,24,32,40].map((width,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+width+'" customWidth="1"/>').join('')+'</cols><sheetData>'+data+'</sheetData><autoFilter ref="A1:F'+lines.length+'"/></worksheet>'
+ })
+}
 
-            let tableHTML = `
-                <table class="results-table">
-                    <thead>
-                        <tr>
-                            <th>STT</th>
-                            <th>Số Tiền</th>
-                            <th>Án Phí</th>
-                            <th>Tạm Ứng</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-            `;
-            
-            amounts.forEach((amount, index) => {
-                const fee = calculateFee(feeType, amount);
-                const advanceFee = calculateAdvanceFee(feeType, fee);
-                
-                tableHTML += `
-                    <tr>
-                        <td>${index + 1}</td>
-                        <td>${formatNumber(amount)}</td>
-                        <td class="fee-amount">${formatNumber(fee)}</td>
-                        <td class="advance-amount">${formatNumber(advanceFee)}</td>
-                    </tr>
-                `;
-            });
-            
-            tableHTML += `
-                    </tbody>
-                </table>
-                <div style="margin-top: 16px; font-size: 0.9rem; color: #64748b;">
-                    <strong>Loại án phí:</strong> ${getFeeTypeName(feeType)}
-                </div>
-            `;
-            
-            resultsContainer.innerHTML = tableHTML;
-        }
-        
-        // Tính án phí theo loại
-        function calculateFee(feeType, amount) {
-            switch(feeType) {
-                case 'civil':
-                    return calculateCivilFee(amount);
-                case 'business':
-                    return calculateBusinessFee(amount);
-                case 'labor':
-                    return calculateLaborFee(amount);
-                default:
-                    return 0;
-            }
-        }
-        
-        // Tính án phí dân sự
-        function calculateCivilFee(amount) {
-            if (amount <= 6000000) return 300000;
-            if (amount <= 400000000) return 0.05 * amount;
-            if (amount <= 800000000) return 20000000 + 0.04 * (amount - 400000000);
-            if (amount <= 2000000000) return 36000000 + 0.03 * (amount - 800000000);
-            if (amount <= 4000000000) return 72000000 + 0.02 * (amount - 2000000000);
-            return 112000000 + 0.001 * (amount - 4000000000);
-        }
-        
-        // Tính án phí kinh doanh thương mại
-        function calculateBusinessFee(amount) {
-            if (amount <= 60000000) return 3000000;
-            if (amount <= 400000000) return 0.05 * amount;
-            if (amount <= 800000000) return 20000000 + 0.04 * (amount - 400000000);
-            if (amount <= 2000000000) return 36000000 + 0.03 * (amount - 800000000);
-            if (amount <= 4000000000) return 72000000 + 0.02 * (amount - 2000000000);
-            return 112000000 + 0.001 * (amount - 4000000000);
-        }
-        
-        // Tính án phí lao động
-        function calculateLaborFee(amount) {
-            if (amount <= 10000000) return 300000;
-            if (amount <= 400000000) return 0.03 * amount;
-            if (amount <= 2000000000) return 12000000 + 0.02 * (amount - 400000000);
-            return 44000000 + 0.001 * (amount - 2000000000);
-        }
-        
-        // Tính tạm ứng án phí hòa giải
-        function calculateAdvanceFee(feeType, fee) {
-            switch(feeType) {
-                case 'civil':
-                case 'labor':
-                    return fee / 2 <= 300000 ? 300000 : fee / 2;
-                case 'business':
-                    return fee / 2 <= 3000000 ? 3000000 : fee / 2;
-                default:
-                    return 0;
-            }
-        }
-        
-        // Lấy tên loại án phí
-        function getFeeTypeName(feeType) {
-            const names = {
-                'civil': 'Án phí dân sự',
-                'business': 'Án phí kinh doanh thương mại', 
-                'labor': 'Án phí lao động'
-            };
-            return names[feeType] || '';
-        }
-        
-        // Định dạng số
-        function formatNumber(amount) {
-            return new Intl.NumberFormat('vi-VN').format(Math.round(amount));
-        }
-        
-        // Copy kết quả dạng Excel
-        function copyResults() {
-            const resultsContainer = document.getElementById('results-container');
-            const copySuccess = document.getElementById('copy-success');
-            
-            let textToCopy = '';
-            
-            // Lấy loại án phí
-            const feeType = document.getElementById('fee-type');
-            const feeTypeName = feeType.options[feeType.selectedIndex].text;
-            textToCopy += `Loại án phí:\t${feeTypeName}\n\n`;
-            
-            // Tiêu đề bảng
-            textToCopy += `STT\tSố Tiền\tÁn Phí\tTạm Ứng\n`;
-            
-            // Lấy dữ liệu từ bảng
-            const table = resultsContainer.querySelector('table');
-            if (table) {
-                const rows = table.querySelectorAll('tbody tr');
-                rows.forEach((row, index) => {
-                    const cells = row.querySelectorAll('td');
-                    const rowData = Array.from(cells).map(cell => {
-                        // Loại bỏ dấu phân cách số để Excel nhận diện tốt hơn
-                        return cell.textContent.replace(/\./g, '');
-                    });
-                    textToCopy += rowData.join('\t') + '\n';
-                });
-            }
-            
-            // Copy vào clipboard
-            navigator.clipboard.writeText(textToCopy).then(() => {
-                copySuccess.classList.add('show');
-                setTimeout(() => {
-                    copySuccess.classList.remove('show');
-                }, 2000);
-            });
-        }
-    </script>
-</body>
-</html>
+const $=id=>document.getElementById(id)
+const icons={
+ book:'M12 6Q7 2 2 4v15q6-2 10 1 4-3 10-1V4q-6-2-10 2Zm0 0v14',
+ calc:'M6 2h12q2 0 2 2v16q0 2-2 2H6q-2 0-2-2V4q0-2 2-2ZM8 6h8M8 11h.1M12 11h.1M16 11h.1M8 15h.1M12 15h.1M16 15v4M8 19h.1M12 19h.1',
+ down:'m6 9 6 6 6-6',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9.5 9a2.6 2.6 0 1 1 4 2.3Q12 12 12 14M12 17h.05',
+ moon:'M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z',
+ sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.3 1.3m11.4 11.4L19 19M5 19l1.3-1.3M17.7 6.3 19 5',
+ edit:'M13 4H5q-2 0-2 2v13q0 2 2 2h13q2 0 2-2v-7M17.5 3.5a2.2 2.2 0 0 1 3 3L12 15l-4 1 1-4Z',
+ close:'M6 6l12 12M6 18 18 6',
+ sheet:'M5 5q0-2 2-2h8l5 5v11q0 2-2 2H7q-2 0-2-2ZM14 3v6h6M9 14l2 2 5-5',
+ upload:'M12 16V3M7 8l5-5 5 5M3 15v4q0 2 2 2h14q2 0 2-2v-4',
+ download:'M12 3v12m-5-5 5 5 5-5M3 16v3q0 2 2 2h14q2 0 2-2v-3',
+ copy:'M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2ZM15 5V4Q15 2 13 2H5Q3 2 3 4v9q0 2 2 2',
+ trash:'M3 6h18M9 6V3h6v3M5 6l1 13q0 2 2 2h8q2 0 2-2l1-13M10 10v7m4-7v7',
+ swap:'M3 7h17l-4-4m5 14H4l4 4',
+ settings:'M3 7h4m5 0h9M3 17h9m5 0h4M12 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z',
+ shield:'M12 2q4 3 9 3v6q0 7-9 11-9-4-9-11V5q5 0 9-3Zm-4 9 3 3 5-5'
+}
+const svg=k=>`<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="${icons[k]}"/></svg>`
+document.querySelectorAll('[data-i]').forEach(el=>el.outerHTML=svg(el.dataset.i))
+const modal=$('dialog'),input=$('input'),detail=$('detail')
+function note(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.remove('show'),2400)}
+function show(title,content){$('title').textContent=title;detail.innerHTML=content;if(!modal.open)modal.showModal()}
+$('close').onclick=()=>modal.close()
+modal.onclick=e=>{if(e.target===modal){const b=modal.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)modal.close()}}
+function setTheme(dark){document.body.classList.toggle('dark',dark);$('theme').innerHTML=svg(dark?'sun':'moon')}
+try{setTheme(localStorage.getItem('baotg10-theme')==='dark')}catch{}
+$('theme').onclick=()=>{const dark=!document.body.classList.contains('dark');setTheme(dark);try{localStorage.setItem('baotg10-theme',dark?'dark':'light')}catch{}}
+if(location.protocol==='file:')$('save').hidden=true
+function el(t,txt,cls){const node=document.createElement(t);node.textContent=txt;if(cls)node.className=cls;return node}
+const safe=x=>String(x).replace(/[\r\n\t]+/g,' ').replace(/^(\s*[=+@-])/,"'$1")
+async function copy(data){
+ const value=data.map(row=>row.map(safe).join('\t')).join('\n')
+ if(!value.trim())return note('Chưa có kết quả để sao chép.')
+ modal.close()
+ let ok=false
+ try{await navigator.clipboard.writeText(value);ok=true}catch{
+ const ta=el('textarea','');ta.value=value;ta.style.cssText='position:fixed;opacity:0;left:0;top:0';document.body.append(ta);ta.select()
+ try{ok=document.execCommand('copy')}catch{}ta.remove()}
+ if(ok)note('Đã sao chép '+data.length+' dòng.')
+ else{show('Sao chép thủ công','<p>Chọn toàn bộ nội dung bên dưới rồi sao chép.</p><textarea readonly id="manual" aria-label="Kết quả"></textarea>');$('manual').value=value;$('manual').select()}
+}
+let batch=null,page=0,timer
+const source='https://congbao.chinhphu.vn/van-ban/nghi-quyet-so-326-2016-ubtvqh14-22191.htm'
+const ref='<a href="'+source+'" target="_blank" rel="noopener noreferrer">Xem Nghị quyết 326 trên Công báo</a>'
+const guidance='<p>Ước tính án phí sơ thẩm có giá ngạch theo thủ tục thông thường. Chưa tính miễn, giảm, hòa giải thành, yêu cầu phản tố, phân chia nghĩa vụ hay các trường hợp đặc biệt. Tòa án xác định số tiền phải nộp.</p>'
+$('help').onclick=()=>show('Hướng dẫn sử dụng','<strong>1. Chọn loại tranh chấp</strong><p>Chọn cùng một loại cho cả danh sách. Với nhiều khoản thuộc cùng một yêu cầu, hãy xác định đúng giá trị tranh chấp trước khi nhập.</p><strong>2. Nhập số tiền bằng đồng</strong><p>Dán một cột từ Excel, mỗi dòng một vụ. Có thể nhập 10000000, 10.000.000, 10,000,000 hoặc 10 000 000 đ. Không dùng số âm, số lẻ hoặc viết tắt như 10tr.</p><strong>3. Tính và kiểm tra</strong><p>Bấm Tính án phí hoặc Ctrl + Enter. Chọn từng dòng kết quả để xem phép tính hoặc quay lại sửa. Dòng sai và dòng trống không được cộng vào tổng.</p><strong>4. Dùng với Excel</strong><p>Sao chép các cột cần dùng hoặc tải tệp .xlsx. Tất cả các dòng giữ đúng vị trí. Kết quả làm tròn đến đồng gần nhất cho từng vụ.</p>'+guidance)
+$('about').onclick=()=>show('Phạm vi và căn cứ','<strong>Nghị quyết 326/2016/UBTVQH14</strong><p>Ban hành ngày 30/12/2016. Án phí dựa theo danh mục kèm theo, phần A, mục II, các tiểu mục 1.1 đến 1.5. Tạm ứng tính theo khoản 2 Điều 7.</p>'+guidance+'<p>Dữ liệu được xử lý trên thiết bị. Trang không lưu danh sách và không tự cập nhật văn bản pháp luật.</p>'+ref)
+function rateText(rate){return String(rate/10).replace('.',',')+'%'}
+function rules(kind){
+ const floor=rates[kind][0][1]
+ const tiers=rates[kind].map(([cap,base,rate,from],i)=>{
+  const prev=i?rates[kind][i-1][0]:0
+  const label=(prev?'Trên '+vn(prev)+' triệu ':'')+(cap?'đến '+vn(cap)+' triệu':'')
+  let desc=rate?(base?vn(base)+' + ':'')+rateText(rate)+(from?' phần vượt '+vn(from)+' triệu':' giá trị')+(kind==='labor'&&i===1?', tối thiểu 300.000':''):vn(base)
+  return '<span>'+label[0].toUpperCase()+label.slice(1)+'</span><span>'+desc+'</span>'
+ }).join('')
+ show('Biểu phí sơ thẩm','<p>Tranh chấp có giá ngạch · Đơn vị đồng</p><div class="select"><select id="checkType" aria-label="Biểu phí theo loại tranh chấp">'+Object.entries(types).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select>'+svg('down')+'</div><div class="rules"><span>Giá trị tranh chấp</span><span>Án phí</span>'+tiers+'</div><p>Tạm ứng bằng 50% án phí dự tính, tối thiểu '+money(floor)+'.</p>'+ref)
+ $('checkType').value=kind;$('checkType').onchange=e=>{rules(e.target.value);$('checkType').focus()}
+}
+$('fees').onclick=()=>rules($('type').value)
+const lines=()=>input.value?input.value.replace(/\n$/,'').split('\n'):[]
+function reset(){
+ batch=null;page=0
+ $('count').textContent=vn(lines().length)+' dòng'
+ $('clear').disabled=!input.value
+ $('summary').textContent='';$('summary').classList.remove('warn')
+ $('hint').textContent='Mỗi dòng là một vụ án riêng.';$('hint').classList.remove('warn')
+ $('empty').hidden=false;$('data').hidden=true;$('out').classList.remove('filled')
+ $('body').replaceChildren()
+ $('total').textContent=$('advance').textContent='0 ₫'
+ $('copy').disabled=$('excel').disabled=true
+}
+function focusRow(id){
+ modal.close()
+ const src=lines(),from=src.slice(0,id-1).reduce((s,t)=>s+t.length+1,0)
+ input.focus();input.setSelectionRange(from,from+src[id-1].length)
+ input.scrollTop=Math.max(0,(id-2)*parseFloat(getComputedStyle(input).lineHeight))
+ input.scrollIntoView({block:'center'})
+}
+function details(r){
+ const type=batch.type
+ if(r.error){
+  show('Dòng '+r.id,'<p>'+r.error+'.</p><p id="raw" class="box"></p><p>Nhập số tiền nguyên dương, ví dụ 12.500.000.</p><button id="fix" class="primary full">Sửa dòng này</button>')
+  $('raw').textContent=r.raw||'Dòng trống'
+ }else{
+  const v=r.amount
+  let f=r.rate?(r.base?vn(r.base)+' + ':'')+rateText(r.rate)+' × '+(r.from?'('+vn(v)+' − '+vn(BigInt(r.from)*million)+')':vn(v)):'Mức cố định'
+  if(r.minimum)f+=' · Áp dụng mức tối thiểu'
+  const minimum=r.advanceMin?'Áp dụng mức tối thiểu '+money(r.floor):'50% án phí trước làm tròn'
+  show('Cách tính dòng '+r.id,'<p>'+types[type]+' · Sơ thẩm có giá ngạch</p><div class="box">Giá trị tranh chấp <b>'+money(v)+'</b></div><strong>Án phí dự tính</strong><div class="box">'+f+'<p><b>'+money(r.fee)+'</b></p></div><strong>Tiền tạm ứng</strong><div class="box">'+minimum+'<p><b>'+money(r.advance)+'</b></p></div><small>Án phí và tạm ứng được làm tròn riêng đến đồng. Mức tạm ứng tối thiểu của nhóm này là '+money(r.floor)+'.</small><button class="outline" id="fix">Sửa số tiền</button>')
+ }
+ $('fix').onclick=()=>focusRow(r.id)
+}
+const size=50
+function render(){
+ const pages=Math.ceil(batch.rows.length/size)
+ $('body').replaceChildren()
+ for(const r of batch.rows.slice(page*size,page*size+size)){
+  const tr=el('tr',''),first=el('td',r.id),amount=el('td',r.error?r.error:vn(r.amount))
+  amount.dataset.line='#'+r.id+' · '
+  tr.append(first,amount)
+  if(r.error){amount.colSpan=3;amount.className='issue'}
+  else{tr.append(el('td',vn(r.fee)),el('td',vn(r.advance)))}
+  const cell=el('td',''),b=el('button','');b.innerHTML=svg(r.error?'edit':'help')
+  b.title=b.ariaLabel=(r.error?'Sửa dòng ':'Cách tính dòng ')+r.id
+  cell.append(b);tr.append(cell);tr.onclick=()=>details(r);$('body').append(tr)
+ }
+ $('body').closest('.tableBox').scrollTop=0
+ $('pager').hidden=pages<2;$('pos').textContent=(page+1)+' / '+pages;$('prev').disabled=page===0;$('next').disabled=page+1===pages
+}
+function calculate(scroll=true){
+ const src=lines()
+ if(!input.value.trim()){reset();$('hint').textContent='Nhập ít nhất một số tiền để tính.';$('hint').classList.add('warn');input.focus();return}
+ if(src.length>100000){reset();$('hint').textContent='Hãy chia nhỏ danh sách thành từng nhóm 100.000 dòng.';$('hint').classList.add('warn');return}
+ batch=processLines(src,$('type').value);page=0
+ for(const [id,n] of [['total',batch.fee],['advance',batch.advance]]){
+  $(id).textContent=money(n);$(id).classList.toggle('long',money(n).length>13)
+ }
+ const skipped=batch.errors+batch.empty
+ $('summary').textContent=vn(batch.count)+' vụ'+(skipped?' · '+vn(skipped)+' bỏ qua':'')
+ $('summary').classList.toggle('warn',!!skipped)
+ $('hint').textContent=skipped?'Bỏ qua '+batch.errors+' dòng lỗi, '+batch.empty+' dòng trống.':'Mỗi dòng là một vụ án riêng.';$('hint').classList.toggle('warn',!!skipped)
+ $('copy').disabled=$('excel').disabled=!batch.count
+ $('empty').hidden=true;$('data').hidden=false;$('out').classList.add('filled')
+ render()
+ if(scroll&&matchMedia('(max-width:920px)').matches)$('result').scrollIntoView({block:'start'})
+}
+$('sample').onclick=()=>{
+ if(input.value.trim()&&!confirm('Thay danh sách đang nhập bằng dữ liệu mẫu?'))return
+ input.value='10.000.000\n60,000,000\n250000000\n450.000.000\n1.200.000.000\n4.500.000.000'
+ reset();calculate(false)
+}
+$('clear').onclick=()=>{if(input.value.trim()&&!confirm('Xóa toàn bộ số tiền và kết quả?'))return;input.value='';reset();input.focus()}
+$('type').onchange=()=>{if(batch)calculate(false)}
+$('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()}
+$('run').onclick=()=>calculate()
+input.oninput=reset
+input.onkeydown=e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();calculate()}}
+const table=()=>[['STT','Giá trị tranh chấp (đ)','Án phí (đ)','Tạm ứng (đ)','Loại tranh chấp','Ghi chú'],...batch.rows.map(r=>[r.id,r.amount??r.raw.slice(0,256),r.fee??'',r.advance??'',types[batch.type],r.error||''])]
+$('copy').onclick=()=>{
+ show('Sao chép vào Excel','<p>Giữ nguyên thứ tự toàn bộ danh sách. Dòng lỗi và dòng trống để trống hai cột kết quả.</p><button class="outline" id="two">Án phí và tạm ứng · 2 cột</button><button class="outline" id="only">Chỉ án phí</button><button class="outline" id="adv">Chỉ tạm ứng</button><button class="outline" id="all">Toàn bộ bảng kèm tiêu đề</button>')
+ $('two').onclick=()=>copy(batch.rows.map(r=>[r.fee??'',r.advance??'']))
+ $('only').onclick=()=>copy(batch.rows.map(r=>[r.fee??'']))
+ $('adv').onclick=()=>copy(batch.rows.map(r=>[r.advance??'']))
+ $('all').onclick=()=>copy(table())
+}
+reset()
+
+$('excel').onclick=()=>{
+ try{
+ const url=URL.createObjectURL(workbook(table())),a=el('a','');a.href=url;a.download='An-phi-'+new Date().toISOString().slice(0,10)+'.xlsx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);note('Đã tạo tệp Excel cho '+batch.rows.length+' dòng.')
+ }catch{show('Không xuất được Excel','<p>Hãy chọn Sao chép rồi dùng tùy chọn Án phí và tạm ứng.</p>')}
+}
+</script>
+</body></html>
